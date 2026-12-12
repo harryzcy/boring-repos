@@ -24,7 +24,7 @@
     "octokit": "5.0.5"
   },
   "devDependencies": {
-    "@octokit/types": "18.0.0",
+    "@octokit/types": "19.0.0",
     "@tsconfig/node-lts": "26.0.1",
     "@types/node": "26.6.11",
     "@types/node-cron": "3.0.11",
