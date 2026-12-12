@@ -1,1 +1,1 @@
-export const NODE_VERSION = '26.13.1'
+export const NODE_VERSION = '26.15.0'
