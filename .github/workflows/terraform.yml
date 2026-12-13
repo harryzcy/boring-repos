@@ -39,13 +39,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Generate Token
-        id: app-token
+      - name: Generate Read Token
+        id: read-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.CLIENT_ID }}
           private-key: ${{ secrets.PRIVATE_KEY }}
           owner: harryzcy
+          permission-administration: read
+          permission-issues: read
 
       - name: Setup OpenTofu
         uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
@@ -58,7 +60,7 @@ jobs:
       - name: Plan
         run: tofu plan -input=false -out=plan.out
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.read-token.outputs.token }}
 
       # Refuse to apply a plan that deletes more than six repos' worth of
       # resources (six labels and one ruleset each). Archiving a batch of
@@ -69,8 +71,20 @@ jobs:
             | jq -e '[.resource_changes[]? | select(.change.actions | index("delete"))] | length
                      | if . > 42 then error("refusing: \(.) deletions planned") else . end'
 
+      # Only the apply gets a token that can write, and never on a PR
+      - name: Generate Write Token
+        if: github.event_name != 'pull_request'
+        id: write-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.CLIENT_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+          owner: harryzcy
+          permission-administration: write
+          permission-issues: write
+
       - name: Apply
         if: github.event_name != 'pull_request'
         run: tofu apply -input=false plan.out
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.write-token.outputs.token }}
