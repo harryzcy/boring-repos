@@ -4,13 +4,11 @@ import { RequestError } from '@octokit/request-error'
 
 import {
   addUpstream,
-  checkIfBranchExists,
   checkoutRemoteBranch,
   cloneRepository,
   deleteDirectory,
   fastForwardMerge,
   fetchUpstream,
-  getDefaultBranch,
   pushChanges,
   pushTags,
   updateCommitter
@@ -19,9 +17,9 @@ import {
 const IGNORE_REPOS = process.env.IGNORE_REPOS?.split(',') ?? []
 
 // The default branch of these forks carries our own changes
-const SYNC_BRANCH_OVERRIDES: Record<string, string> = {
-  'harryzcy/github-readme-stats': 'master'
-}
+const SYNC_BRANCH_OVERRIDES = new Map([
+  ['harryzcy/github-readme-stats', 'master']
+])
 
 export const getAppUserID = async (
   octokit: Octokit
@@ -128,20 +126,15 @@ export const fastForwardRepository = async (
     await addUpstream(repoDir, repo.parent.clone_url)
     await fetchUpstream(repoDir)
 
-    let branch = SYNC_BRANCH_OVERRIDES[repo.full_name] ?? ''
-    if (branch === '') {
-      const allowedBranches = ['main', 'master', 'dev', 'v2']
-      for (branch of allowedBranches) {
-        if (await checkIfBranchExists(repoDir, branch)) {
-          break
-        }
-      }
-      if (branch === '') {
-        branch = await getDefaultBranch(repoDir)
-        throw new Error(`Unexpected default branch: ${branch}`)
-      }
-    } else {
+    let branch = repo.default_branch
+    const override = SYNC_BRANCH_OVERRIDES.get(repo.full_name)
+    if (typeof override === 'string') {
+      branch = override
       await checkoutRemoteBranch(repoDir, branch)
+    } else if (branch !== repo.parent.default_branch) {
+      throw new Error(
+        `Default branch ${branch} does not match upstream's ${repo.parent.default_branch}`
+      )
     }
 
     await fastForwardMerge(repoDir, branch)
