@@ -47,7 +47,6 @@ jobs:
     needs: node
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # Holds the secrets, and only main can use it
     environment: github-app
     steps:
       - name: Checkout

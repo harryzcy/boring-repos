@@ -21,7 +21,6 @@ permissions:
   contents: read
 
 jobs:
-  # PRs get no secrets, so they are checked without a plan
   validate:
     name: Validate
     if: github.event_name == 'pull_request'
@@ -51,7 +50,6 @@ jobs:
     name: Plan and Apply
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    # Holds the secrets, and only main can use it
     environment: github-app
     concurrency:
       group: opentofu
@@ -99,7 +97,6 @@ jobs:
             | jq -e '[.resource_changes[]? | select(.change.actions | index("delete"))] | length
                      | if . > 42 then error("refusing: \(.) deletions planned") else . end'
 
-      # Only the apply gets a token that can write
       - name: Generate Write Token
         id: write-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0

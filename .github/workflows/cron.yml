@@ -12,7 +12,6 @@ jobs:
   cron:
     name: Job
     runs-on: ubuntu-latest
-    # Holds the secrets, and only main can use it
     environment: github-app
     steps:
       - name: Checkout
