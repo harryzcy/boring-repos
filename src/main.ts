@@ -35,6 +35,8 @@ const runCloudflare = async (octokit: Octokit) => {
 const run = async () => {
   const app = await getAuthenticatedApp()
   const { octokit, installationId } = await getInstallationOctokit(app)
+  // Limit how long the key stays in the environment
+  delete process.env.PRIVATE_KEY
 
   let hasError = false
   try {
