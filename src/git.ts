@@ -66,7 +66,7 @@ export const cloneRepository = async (gitURL: string, repoName: string) => {
   // oxlint-disable-next-line no-magic-numbers
   const ts = Math.floor(Date.now() / 1000)
   const targetDir = `${TEMP_DIR}/${repoName}-${ts.toString()}`
-  await runCommand(`git clone -c maintenance.auto=false ${gitURL} ${targetDir}`)
+  await runCommand(`git clone ${gitURL} ${targetDir}`)
   return targetDir
 }
 
@@ -85,7 +85,7 @@ export const addUpstream = async (repoDir: string, upstreamURL: string) => {
 }
 
 export const fetchUpstream = async (repoDir: string) => {
-  await runCommand(`git -C ${repoDir} fetch --quiet upstream`)
+  await runCommand(`git -C ${repoDir} fetch upstream`)
 }
 
 export const checkoutRemoteBranch = async (repoDir: string, branch: string) => {
@@ -105,5 +105,5 @@ export const pushTags = async (repoDir: string) => {
 }
 
 export const deleteDirectory = async (repoDir: string) => {
-  await fs.promises.rm(repoDir, { maxRetries: 3, recursive: true })
+  await fs.promises.rm(repoDir, { recursive: true })
 }
