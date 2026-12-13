@@ -88,23 +88,6 @@ export const fetchUpstream = async (repoDir: string) => {
   await runCommand(`git -C ${repoDir} fetch upstream`)
 }
 
-export const checkIfBranchExists = async (repoDir: string, branch: string) => {
-  const output = await runCommand(
-    `git -C ${repoDir} show-ref refs/heads/${branch}`,
-    {
-      hideError: true
-    }
-  )
-  return output !== ''
-}
-
-export const getDefaultBranch = async (repoDir: string) => {
-  const branch = await runCommand(
-    `git -C ${repoDir} rev-parse --abbrev-ref HEAD`
-  )
-  return branch.trim()
-}
-
 export const checkoutRemoteBranch = async (repoDir: string, branch: string) => {
   await runCommand(`git -C ${repoDir} switch --track origin/${branch}`)
 }
