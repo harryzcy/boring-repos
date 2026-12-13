@@ -10,11 +10,14 @@ describe('Git', () => {
       'https://github.com/harryzcy/boring-repos',
       'boring-repos'
     )
+
     expect(dir).toContain('boring-repos')
+
     const exists = await fs
       .access(dir)
       .then(() => true)
       .catch(() => false)
+
     expect(exists).toBe(true)
 
     await fs.rm(dir, { force: true, recursive: true })
