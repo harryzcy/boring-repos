@@ -5,6 +5,7 @@ import { RequestError } from '@octokit/request-error'
 import {
   addUpstream,
   checkIfBranchExists,
+  checkoutRemoteBranch,
   cloneRepository,
   deleteDirectory,
   fastForwardMerge,
@@ -16,6 +17,11 @@ import {
 } from './git.js'
 
 const IGNORE_REPOS = process.env.IGNORE_REPOS?.split(',') ?? []
+
+// The default branch of these forks carries our own changes
+const SYNC_BRANCH_OVERRIDES: Record<string, string> = {
+  'harryzcy/github-readme-stats': 'master'
+}
 
 export const getAppUserID = async (
   octokit: Octokit
@@ -122,16 +128,20 @@ export const fastForwardRepository = async (
     await addUpstream(repoDir, repo.parent.clone_url)
     await fetchUpstream(repoDir)
 
-    const allowedBranches = ['main', 'master', 'dev', 'v2']
-    let branch = ''
-    for (branch of allowedBranches) {
-      if (await checkIfBranchExists(repoDir, branch)) {
-        break
-      }
-    }
+    let branch = SYNC_BRANCH_OVERRIDES[repo.full_name] ?? ''
     if (branch === '') {
-      branch = await getDefaultBranch(repoDir)
-      throw new Error(`Unexpected default branch: ${branch}`)
+      const allowedBranches = ['main', 'master', 'dev', 'v2']
+      for (branch of allowedBranches) {
+        if (await checkIfBranchExists(repoDir, branch)) {
+          break
+        }
+      }
+      if (branch === '') {
+        branch = await getDefaultBranch(repoDir)
+        throw new Error(`Unexpected default branch: ${branch}`)
+      }
+    } else {
+      await checkoutRemoteBranch(repoDir, branch)
     }
 
     await fastForwardMerge(repoDir, branch)
