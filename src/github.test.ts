@@ -23,7 +23,8 @@ describe.runIf(isIntegration)('GitHub API', () => {
       'gitea',
       'serverless-registry',
       'homepage',
-      'MediaCrawler'
+      'renovate',
+      'actionlint'
     ]
     const actual = repos.map((repo) => repo.name)
     console.log(actual)
