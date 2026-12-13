@@ -42,9 +42,27 @@ jobs:
       - name: Unit Tests
         run: npm test
 
-      # Only step with the App's key; kept off PRs
+  integration:
+    name: Integration
+    needs: node
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Holds the secrets, and only main can use it
+    environment: github-app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          check-latest: true
+
+      - name: Install
+        run: npm ci
+
       - name: Integration Tests
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npm run integration
         env:
           APP_ID: ${{ secrets.APP_ID }}
