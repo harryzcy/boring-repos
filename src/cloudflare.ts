@@ -63,13 +63,21 @@ export const deployServerlessRegistry = async (
   )
   await fs.promises.writeFile(`${repoDir}/wrangler.toml`, wranglerConfig)
 
+  // The cloned repo's packages run here, so pass only what they need
+  const env = {
+    CI: process.env.CI,
+    HOME: process.env.HOME,
+    PATH: process.env.PATH
+  }
+
   await runCommand(`npm install`, {
+    env,
     workingDir: repoDir
   })
 
   await runCommand(`npx wrangler deploy --env production`, {
     env: {
-      ...process.env,
+      ...env,
       CLOUDFLARE_ACCOUNT_ID: accountID,
       CLOUDFLARE_API_TOKEN: apiToken
     },
