@@ -105,6 +105,10 @@ export const getDefaultBranch = async (repoDir: string) => {
   return branch.trim()
 }
 
+export const checkoutRemoteBranch = async (repoDir: string, branch: string) => {
+  await runCommand(`git -C ${repoDir} switch --track origin/${branch}`)
+}
+
 export const fastForwardMerge = async (repoDir: string, branch: string) => {
   await runCommand(`git -C ${repoDir} merge --ff-only upstream/${branch}`)
 }
