@@ -1,25 +1,13 @@
 import { App } from 'octokit'
 import type { Octokit } from 'octokit'
 
-import {
-  getAppID,
-  getClientID,
-  getClientSecret,
-  getPrivateKey,
-  getUsername
-} from './info.js'
+import { getClientID, getPrivateKey, getUsername } from './info.js'
 
 export const getAuthenticatedApp = async () => {
-  const appId = getAppID()
   const privateKey = await getPrivateKey()
-  const clientId = getClientID()
-  const clientSecret = getClientSecret()
 
-  const app = new App({
-    appId,
-    oauth: { clientId, clientSecret },
-    privateKey
-  })
+  // GitHub accepts the client ID wherever the app ID was required
+  const app = new App({ appId: getClientID(), privateKey })
 
   // Throws a RequestError if the app credentials are not valid
   await app.octokit.rest.apps.getAuthenticated()

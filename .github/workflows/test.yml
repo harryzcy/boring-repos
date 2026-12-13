@@ -47,8 +47,6 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npm run integration
         env:
-          APP_ID: ${{ secrets.APP_ID }}
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
           GITHUB_USERNAME: harryzcy
