@@ -44,7 +44,9 @@ describe.runIf(isIntegration)('GitHub API - Repository', () => {
       repo: 'boring-repos'
     })
     const HTTP_OK = 200
+
     expect(repo.status).toBe(HTTP_OK)
+
     assert(repo.data.full_name === 'harryzcy/boring-repos')
     assert(!repo.data.fork)
   })

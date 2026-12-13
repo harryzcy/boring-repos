@@ -27,7 +27,7 @@
     "@tsconfig/node-lts": "26.0.1",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
-    "oxlint": "1.95.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.2",
     "prettier-plugin-organize-imports": "4.3.0",
