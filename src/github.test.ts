@@ -5,7 +5,7 @@ import { getAuthenticatedApp, getInstallationOctokit } from './auth/install.js'
 
 const isIntegration = process.env.INTEGRATION === 'true'
 
-describe.runIf(!isIntegration)('GitHub API', () => {
+describe.runIf(isIntegration)('GitHub API', () => {
   it('get app user ID', async () => {
     const app = await getAuthenticatedApp()
     const { octokit } = await getInstallationOctokit(app)
@@ -34,7 +34,7 @@ describe.runIf(!isIntegration)('GitHub API', () => {
   })
 })
 
-describe.runIf(!isIntegration)('GitHub API - Repository', () => {
+describe.runIf(isIntegration)('GitHub API - Repository', () => {
   it('get a repository', async () => {
     const app = await getAuthenticatedApp()
     const { octokit } = await getInstallationOctokit(app)
