@@ -15,13 +15,13 @@ permissions:
 
 jobs:
   super-linter:
-    uses: harryzcy/github-actions/.github/workflows/linter.yml@aa7f60a1647db8f977996695e58c0140fef66e53 # main
+    uses: harryzcy/github-actions/.github/workflows/linter.yml@ab601632eacdf705c5c0f8f7072eecaf47407bd5 # main
   
   npm-lint:
-    uses: harryzcy/github-actions/.github/workflows/npm-lint.yml@aa7f60a1647db8f977996695e58c0140fef66e53 # main
+    uses: harryzcy/github-actions/.github/workflows/npm-lint.yml@ab601632eacdf705c5c0f8f7072eecaf47407bd5 # main
 
   prettier:
-    uses: harryzcy/github-actions/.github/workflows/prettier.yml@aa7f60a1647db8f977996695e58c0140fef66e53 # main
+    uses: harryzcy/github-actions/.github/workflows/prettier.yml@ab601632eacdf705c5c0f8f7072eecaf47407bd5 # main
 
   spelling:
-    uses: harryzcy/github-actions/.github/workflows/spelling.yml@aa7f60a1647db8f977996695e58c0140fef66e53 # main
+    uses: harryzcy/github-actions/.github/workflows/spelling.yml@ab601632eacdf705c5c0f8f7072eecaf47407bd5 # main
